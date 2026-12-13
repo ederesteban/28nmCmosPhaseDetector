@@ -34,5 +34,6 @@ This repository provides the simulation datasets (.csv) and MATLAB post-processi
 2. Open MATLAB (R2020a or later recommended) and navigate to the folder of the desired figure (e.g., `fig09/`).
 3. Run the corresponding `.m` script (e.g., `run('fig09.m')`). All paths are relative and no external toolboxes or third-party dependencies are required.
 
-## Note on Foundry PDK Files
-Transistor-level schematics, netlists, and physical layout files are omitted in compliance with the foundry non-disclosure agreement (NDA) for the 28-nm UMC CMOS process.
+## Note on Figure Post-Processing and Foundry PDK Files
+- **Final Figure Layout:** The MATLAB scripts generate the underlying data plots and compute all numerical metrics reported in the paper. Final layout assembly, callout annotations, and inset compositions were performed in Microsoft PowerPoint.
+- **Foundry PDK Files:** Transistor-level schematics, netlists, and physical layout files (Figs. 3, 8, and 15) are omitted in compliance with the foundry non-disclosure agreement (NDA) for the UMC 28-nm CMOS process.
