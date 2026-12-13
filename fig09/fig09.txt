@@ -1,0 +1,52 @@
+% 4PAM
+
+%for i=1:10
+%    s.xLine{i+1}=[i i];
+%    s.yLine{i+1}=[-10 10];
+%end
+
+Tc=1/1.25e9;
+
+s.sameColor=0;
+%s.color = [2 repelem(1,30)];
+s.mark=0;
+
+s.title=[]; %'4-PAM eye diagram';
+
+%%%%%%%%%%%%%%%%%%% zoom in
+s.xlim=[-0.015 0.015];
+%s.xTicks.Values=[-0.01 -0.005 0 0.005 0.01]; 
+s.xTicks.Values=-0.015:0.0025:0.015;
+s.xTicks.Labels=[-0.03 "" -0.02 "" -0.01 "" 0 "" 0.01 "" 0.02 "" 0.03]; 
+
+s.ylim=[-4.5e-6 4.5e-6];
+%s.yTicks.Values=[-4e-6:2e-6:4e-6]; 
+s.yTicks.Values=[-5e-6:1e-6:5e-6]; 
+s.yTicks.Labels=["" -4 "" -2 "" 0 "" 2 "" 4 ""]; 
+%%%%%%%%%%%%%%%%%%%%
+
+s.xtitle="Phase ($\times \pi$ rad)";
+%s.xlim=0; %[2.33 2.475]*1e-9;
+%s.xTicks.Values=[-0.5:0.05:0.5]; %[-0.06:0.01:0.06]*Tc + 2.40040001e-9 + 0*3.12e-12; %Tck*(2:5)*6-3*Tck;
+%s.xTicks.Labels=[-1 "" "" "" "" -0.5 "" "" "" "" 0 "" "" "" "" 0.5 "" "" "" "" 1]; 
+
+s.ytitle='$I_{avg} (\mu A)$';
+%s.ylim=0;
+%s.yTicks.Values=[-100e-6:10e-6:100e-6]; %[-0.06:0.01:0.06]*Tc + 2.40040001e-9 + 0*3.12e-12; %Tck*(2:5)*6-3*Tck;
+%s.yTicks.Labels=[-100 "" "" "" "" -50 "" "" "" "" 0 "" "" "" "" 50 "" "" "" "" 100]; 
+
+s.text=[]; %["$CK$","$CK(1)$","$CK(2)$","$CK(3)$","$CK(4)$","$CK(5)$","$PPM$"];
+s.xText=[]; %repelem(0.1*Tck,7);
+s.yText=[]; %[0 -1 -2 -3 -4 -5 -6]-0.3;
+
+s.Legend=['northeast' "$\Omega$" "$\alpha$" "$\omega$"];
+s.Legend=1;
+s.latexFile=0;
+
+s.dimension=4.5*[1 1/1.2857];
+%s.box=[1 0 0 1]; % [left top right bottom]
+%s.fileName=mfilename;
+
+s.dimPresentation=[12 3];
+s.presentationFile=0;
+

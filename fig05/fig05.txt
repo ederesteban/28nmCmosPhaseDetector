@@ -1,0 +1,41 @@
+% 4PAM
+
+%for i=1:10
+%    s.xLine{i+1}=[i i];
+%    s.yLine{i+1}=[-10 10];
+%end
+
+Tc=1/1.25e9;
+
+s.sameColor=0;
+s.color = [1 2 4 16 5];
+s.mark=0;
+
+s.title=[]; %'4-PAM eye diagram';
+
+s.xtitle='Time (ps)';
+s.xlim=[3.18+0.8 3.23+0.8]*1e-9;
+s.xTicks.Values= (0:1600)*5e-12 + 0.25*Tc + 0.5*0.001*Tc + 3.55e-12;
+s.xTicks.Labels=[repelem("",2*378) -20 "" -10 "" 0 "" 10 "" 20 "" 30]; %[{"0", "$T_C$"}, arrayfun(@(k) sprintf('$%d T_C$', k), 2:15, 'UniformOutput', false)];
+
+s.ytitle='';
+s.ylim=0;
+s.yTicks.Values=[-0.45 0  0.45];
+s.yTicks.Labels=[{"$0$", "", "$0.9$"}];
+
+s.text=[]; %["$CK$","$CK(1)$","$CK(2)$","$CK(3)$","$CK(4)$","$CK(5)$","$PPM$"];
+s.xText=[]; %repelem(0.1*Tck,7);
+s.yText=[]; %[0 -1 -2 -3 -4 -5 -6]-0.3;
+
+s.legend=["$CK_{ref}$" "$CK_{out}$" "$x$" "" "$\overline{UP}$"];
+s.legendLocation='northwest';
+
+s.fileName=mfilename;
+s.latexFile=0;
+s.dimension=3.5*[1.5 1/1.2857];
+s.box=[0 0 0 1]; % [left top right bottom]
+
+s.presentationFile=0;
+s.dimPresentation=[12 3];
+
+

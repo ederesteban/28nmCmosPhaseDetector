@@ -1,0 +1,53 @@
+% 4PAM
+
+%for i=1:10
+%    s.xLine{i+1}=[i i];
+%    s.yLine{i+1}=[-10 10];
+%end
+
+Tc=1/1.25e9;
+
+s.sameColor=0;
+%s.color = [1 2 1 2];
+s.mark=0;
+
+s.title=[]; %'4-PAM eye diagram';
+
+%%%%%%%%%%%%%%%%%%% zoom in
+s.xlim=[0.53 0.65];
+%s.xTicks.Values=[-0.01 -0.005 0 0.005 0.01]; 
+s.xTicks.Values=(0.5:0.01:0.65);
+s.xTicks.Labels=[0.5 "" 0.52 "" 0.54 "" 0.56 "" 0.58 "" 0.6 "" 0.62 "" 0.64 "" ]; 
+
+s.ylim=0;
+%s.yTicks.Values=[-4e-6:2e-6:4e-6]; 
+s.yTicks.Values=[0:10:100]; 
+s.yTicks.Labels=[0 "" 20 "" 40 "" 60 "" 80 ""];
+%%%%%%%%%%%%%%%%%%%%
+
+s.xtitle="DN Pulse Amplitude, $V_{DN}$ (V)";
+%s.xlim=0; %[2.33 2.475]*1e-9;
+%s.xTicks.Values=[-0.5:0.05:0.5]; %[-0.06:0.01:0.06]*Tc + 2.40040001e-9 + 0*3.12e-12; %Tck*(2:5)*6-3*Tck;
+%s.xTicks.Labels=[-1 "" "" "" "" -0.5 "" "" "" "" 0 "" "" "" "" 0.5 "" "" "" "" 1]; 
+
+s.ytitle='Count';
+s.ylim=[-5 85];
+%s.yTicks.Values=[-100e-6:10e-6:100e-6]; %[-0.06:0.01:0.06]*Tc + 2.40040001e-9 + 0*3.12e-12; %Tck*(2:5)*6-3*Tck;
+%s.yTicks.Labels=[-100 "" "" "" "" -50 "" "" "" "" 0 "" "" "" "" 50 "" "" "" "" 100]; 
+
+s.text=["$\mu_f=0.6 V$","$\sigma _f = 13mV$","$\mu_r=0.59 V$","$\sigma _r = 13.4mV$"];
+s.xText=[0.63 0.63 0.55 0.55]; %repelem(0.1*Tck,7);
+s.yText=[47 40 47 40]; %[0 -1 -2 -3 -4 -5 -6]-0.3;
+
+s.legend=["$DN_f$" "$DN_r$"];
+s.legendLocation='northeast';
+s.latexFile=0;
+
+%s.dimension=4.5*[1.5 1];%4.5*[1 1/1.2857];
+s.dimension=2.5*[2.5 1];
+%s.box=[1 0 0 1]; % [left top right bottom]
+s.fileName=mfilename;
+
+s.dimPresentation=[12 3];
+s.presentationFile=0;
+

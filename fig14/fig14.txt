@@ -1,0 +1,41 @@
+% 4PAM
+
+%for i=1:10
+%    s.xLine{i+1}=[i i];
+%    s.yLine{i+1}=[-10 10];
+%end
+
+Tc=1/1.25e9;
+
+s.sameColor=0;
+%s.color = [2 repelem(1,30)];
+s.mark=1;
+
+s.title=[]; %'4-PAM eye diagram';
+
+s.xtitle="Complementary-clock skew, $\Delta t_{skew}$ (ps)";
+s.xlim=0; %[2.33 2.475]*1e-9;
+s.xTicks.Values=(0:1:10)*1e-12;
+s.xTicks.Labels=(-5:1:5);
+%arrayfun(@(k) sprintf('$%d T_C$', k), 2:15, 'UniformOutput', false)];
+
+s.ytitle="Phase error (ps)";
+s.ylim=0;
+s.yTicks.Values=(-2.5:0.5:4.5)*1e-12;
+s.yTicks.Labels=(-2.5:0.5:4.5);
+
+s.text=[]; %["$CK$","$CK(1)$","$CK(2)$","$CK(3)$","$CK(4)$","$CK(5)$","$PPM$"];
+s.xText=[]; %repelem(0.1*Tck,7);
+s.yText=[]; %[0 -1 -2 -3 -4 -5 -6]-0.3;
+
+s.legend=["$\phi_e,r$" "$\phi_e,f$" ];
+s.legendLocation='northeast';
+s.latexFile=0;
+
+s.dimension=5.0*[1 1/1.2857];
+%s.box=[1 0 0 0]; % [left top right bottom]
+s.fileName=mfilename;
+
+s.dimPresentation=[12 3];
+s.presentationFile=0;
+
